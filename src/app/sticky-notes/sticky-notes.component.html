@@ -1,0 +1,46 @@
+<!-- Toggle button -->
+<button mat-fab class="fab" (click)="open = !open" aria-label="Sticky notes">
+  <mat-icon>{{ open ? 'close' : 'note_add' }}</mat-icon>
+</button>
+
+<!-- Panel -->
+<div class="panel" [class.closed]="!open">
+  <header>
+    <span>My Notes</span>
+    <button mat-icon-button (click)="add()" matTooltip="Add notes">
+      <mat-icon>add</mat-icon>
+    </button>
+  </header>
+
+    <!-- NEW CODE -->
+  <div class="notes-list">
+    <!-- Empty State Message -->
+    <div *ngIf="(notes$ | async)?.length === 0" class="empty-state">
+      <mat-icon>note_add</mat-icon>
+      <span>No notes yet.</span>
+      <span>Click the <mat-icon>add</mat-icon> button to create one.</span>
+    </div>
+
+    <!-- Notes Loop -->
+    <div
+      class="note"
+      *ngFor="let n of notes$ | async; trackBy: trackById"
+      [ngStyle]="{ 'background-color': n.color }"
+    > <!-- HIGHLIGHT: The `cdkDrag` directive was removed from this line -->
+      <textarea
+        #ta
+        [value]="n.text"
+        (blur)="save(n, ta)"
+        placeholder="Write something..."
+      ></textarea>
+
+      <footer>
+        <span>{{ n.updated | date:'short' }}</span>
+        <button mat-icon-button (click)="remove(n.id)" matTooltip="Delete this note">
+          <mat-icon>delete</mat-icon>
+        </button>
+      </footer>
+    </div>
+  </div>
+
+</div>

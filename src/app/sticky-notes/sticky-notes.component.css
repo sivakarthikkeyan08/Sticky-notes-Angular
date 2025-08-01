@@ -1,0 +1,121 @@
+:host {
+  position: fixed;
+  right: 1.5rem;
+  bottom: 1.5rem;
+  z-index: 1000;
+  font-family: Roboto, sans-serif;
+}
+
+/* Floating Action Button */
+.fab {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+}
+
+/* Sliding panel */
+.panel {
+  position: absolute;
+  right: 0;
+  bottom: 5rem;
+  width: 300px;
+  max-height: 60vh;
+  background: #fafafa;
+  border-radius: 8px;
+  box-shadow: 0 4px 12px rgb(0 0 0 / 20%);
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.2s ease-in-out;
+}
+.panel.closed {
+  transform: translateY(220%);
+}
+
+/* Panel header */
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.5rem 0.75rem;
+  background: #3f51b5;
+  color: #fff;
+  border-top-left-radius: 8px;
+  border-top-right-radius: 8px;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+/* Notes list container */
+.notes-list {
+  overflow-y: auto;
+  padding: 0.5rem;
+  flex: 1 1 auto;
+}
+
+/* Single note */
+.note {
+  position: relative;
+  padding: 0.5rem 0.5rem 2rem;
+  border-radius: 4px;
+  margin-bottom: 0.75rem;
+  display: flex;
+  flex-direction: column;
+  /* cursor: grab; */
+}
+/* .note:active {
+  cursor: grabbing;
+} */
+
+textarea {
+  width: 100%;
+  min-height: 60px;
+  resize: vertical;
+  border: none;
+  background: transparent;
+  outline: none;
+  font: 14px/1.4 Roboto, sans-serif;
+  color: #212121;
+}
+
+/* Note footer */
+footer {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0.25rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 0.4rem;
+  font-size: 11px;
+  color: #555;
+}
+
+/* START: New styles for the empty state */
+.empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem 1rem;
+  color: #757575;
+  text-align: center;
+  font-size: 14px;
+}
+
+.empty-state mat-icon {
+  font-size: 48px;
+  width: 48px;
+  height: 48px;
+  margin-bottom: 0.5rem;
+  color: #bdbdbd;
+}
+
+.empty-state span > mat-icon {
+  font-size: 16px;
+  width: 16px;
+  height: 16px;
+  vertical-align: text-bottom;
+  margin: 0 2px;
+}
+/* END: New styles for the empty state */
