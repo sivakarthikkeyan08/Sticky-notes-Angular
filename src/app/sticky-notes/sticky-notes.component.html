@@ -1,0 +1,83 @@
+<!-- Toggle button -->
+<button mat-fab class="fab" (click)="open = !open" aria-label="Sticky notes">
+  <mat-icon>{{ open ? 'close' : 'note_add' }}</mat-icon>
+</button>
+  
+<!-- Panel -->
+<div class="panel" [class.closed]="!open">
+  <header>
+    <span>My Notes</span>
+    <button mat-icon-button (click)="add()" matTooltip="Add notes">
+      <mat-icon>add</mat-icon>
+    </button>
+  </header>
+
+  <div class="notes-list">
+    <!-- Empty State Message -->
+    <div *ngIf="(notes$ | async)?.length === 0" class="empty-state">
+      <mat-icon>note_add</mat-icon>
+      <span>No notes yet.</span>
+      <span>Click the <mat-icon>add</mat-icon> button to create one.</span>
+    </div>
+
+    <!-- Notes Loop -->
+    <div
+      class="note"
+      *ngFor="let n of notes$ | async; trackBy: trackById"
+      [ngStyle]="{ 'background-color': n.color }"
+    >
+      <!-- Formatting Toolbar -->
+      <div class="toolbar">
+        <button 
+          mat-icon-button 
+          (click)="format('bold')" 
+          [class.active]="boldActive"
+          matTooltip="Bold">
+          <mat-icon>format_bold</mat-icon>
+        </button>
+
+        <button 
+          mat-icon-button 
+          (click)="format('italic')" 
+          [class.active]="italicActive"
+          matTooltip="Italic">
+          <mat-icon>format_italic</mat-icon>
+        </button>
+
+        <button 
+          mat-icon-button 
+          (click)="format('underline')" 
+          [class.active]="underlineActive"
+          matTooltip="Underline">
+          <mat-icon>format_underlined</mat-icon>
+        </button>
+
+        <button 
+          mat-icon-button 
+          (click)="format('insertUnorderedList')" 
+          [class.active]="listActive"
+          matTooltip="Bullet List">
+          <mat-icon>format_list_bulleted</mat-icon>
+        </button>
+      </div>
+
+      <!-- Editable Note -->
+      <div
+        class="editable"
+        contenteditable="true"
+        [innerHTML]="n.text"
+        (blur)="save(n, $event)"
+        (keyup)="refreshToolbarState()"
+        (mouseup)="refreshToolbarState()"
+        placeholder="Write something..."
+      ></div>
+
+      <footer>
+        <span>{{ n.updated | date:'short' }}</span>
+        <button mat-icon-button (click)="remove(n.id)" matTooltip="Delete this note">
+          <mat-icon>delete</mat-icon>
+        </button>
+      </footer>
+    </div>
+  </div>
+</div>
